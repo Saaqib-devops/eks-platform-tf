@@ -14,8 +14,8 @@ output "public_subnet_ids" {
 }
 
 
-output "private_subnets_id" {
-  description = "IDs of the privatee subnets"
+output "private_subnet_ids" {
+  description = "IDs of the private subnets"
   value       = aws_subnet.private[*].id
 }
 
