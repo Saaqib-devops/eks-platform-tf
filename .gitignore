@@ -28,6 +28,9 @@ override.tf.json
 *_override.tf.json
 .terraformrc
 terraform.rc
+modules/**/.terraform.lock.hcl
+envs/dev/backend.hcl
+
 
 # --- editors / OS ---
 .vscode/
