@@ -26,3 +26,28 @@ output "vpc_id" { value = module.network.vpc_id }
 output "public_subnet_ids" { value = module.network.public_subnet_ids }
 output "private_subnet_ids" { value = module.network.private_subnet_ids }
 output "nat_public_ip" { value = module.network.nat_public_ip }
+
+
+
+module "eks" {
+  source = "../../modules/eks"
+
+  cluster_name    = "eks-platform-dev"
+  cluster_version = "1.36"
+  vpc_id          = module.network.vpc_id
+  subnet_ids      = module.network.private_subnet_ids
+
+  node_instance_types = ["t3.small"]
+  node_desired_size   = 2
+  node_min_size       = 1
+  node_max_size       = 3
+
+  tags = {
+    Environment = "dev"
+    Project     = "eks-platform"
+  }
+}
+
+output "cluster_endpoint" { value = module.eks.cluster_endpoint }
+output "cluster_id" { value = module.eks.cluster_id }
+output "oidc_provider_arn" { value = module.eks.oidc_provider_arn }
