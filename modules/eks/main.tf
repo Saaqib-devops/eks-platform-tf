@@ -21,7 +21,7 @@ resource "aws_iam_role" "cluster" {
     Version = "2012-10-17"
     Statement = [{
       Effect    = "Allow"
-      Principle = { Service = "eks.amazonaws.com" }
+      Principal = { Service = "eks.amazonaws.com" }
       Action    = "sts:AssumeRole"
     }]
   })
@@ -60,7 +60,7 @@ resource "aws_iam_role" "node" {
     Version = "2012-10-17"
     Statement = [{
       Effect    = "Allow"
-      Principle = { Service = "ec2.amazonaws.com" }
+      Principal = { Service = "ec2.amazonaws.com" }
       Action    = "sts:AssumeRole"
     }]
   })
