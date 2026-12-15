@@ -51,3 +51,18 @@ module "eks" {
 output "cluster_endpoint" { value = module.eks.cluster_endpoint }
 output "cluster_id" { value = module.eks.cluster_id }
 output "oidc_provider_arn" { value = module.eks.oidc_provider_arn }
+
+
+module "iam" {
+  source            = "../../modules/iam"
+  cluster_name      = "eks-platform-dev"
+  oidc_provider_arn = module.eks.oidc_provider_arn
+  oidc_issuer_url   = module.eks.oidc_issuer_url
+  tags = {
+    Environment = "dev"
+    Project     = "eks-platform"
+  }
+}
+
+
+output "irsa_role_arn" { value = module.iam.role_arn }
