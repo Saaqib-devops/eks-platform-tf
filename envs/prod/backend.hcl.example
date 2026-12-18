@@ -1,0 +1,1 @@
+bucket = "eks-platform-tfstate-<account-id>"
