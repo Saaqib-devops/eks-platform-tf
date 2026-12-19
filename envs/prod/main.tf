@@ -10,11 +10,11 @@ provider "aws" { region = "us-east-1" }
 module "network" {
   source = "../../modules/network"
 
-  name                      = "eks-platform-prod"
-  vpc_cidr                  = "10.1.0.0/16"
-  azs                       = ["us-east-1a", "us-east-1b"]
-  public_subnet_cidrs       = ["10.1.0.0/24", "10.1.1.0/24"]
-  private_subnet_cidrs      = ["10.1.10.0/24", "10.1.11.0/24"]
+  name                 = "eks-platform-prod"
+  vpc_cidr             = "10.1.0.0/16"
+  azs                  = ["us-east-1a", "us-east-1b"]
+  public_subnet_cidrs  = ["10.1.0.0/24", "10.1.1.0/24"]
+  private_subnet_cidrs = ["10.1.10.0/24", "10.1.11.0/24"]
   tags = {
     Environment = "prod"
     Project     = "eks-platform"
@@ -25,11 +25,11 @@ module "network" {
 module "eks" {
   source = "../../modules/eks"
 
-  cluster_name              = "eks-platform-prod"
-  cluster_version           = "1.26"
-  vpc_id                    = module.network.vpc_id
-  subnet_ids                = module.network.private_subnet_ids
-  node_instance_types       = ["t3.small"]
+  cluster_name        = "eks-platform-prod"
+  cluster_version     = "1.26"
+  vpc_id              = module.network.vpc_id
+  subnet_ids          = module.network.private_subnet_ids
+  node_instance_types = ["t3.small"]
   tags = {
     Environment = "prod"
     Project     = "eks-platform"
