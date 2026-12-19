@@ -10,7 +10,7 @@ on:
   push:
     branches: [main]
     paths:
-      - "envs/**"
+      - "envs/dev/**"
 
 permissions:
   id-token: write # required for OIDC
@@ -20,7 +20,6 @@ permissions:
 env:
   TF_IN_AUTOMATION: true
   TF_VERSION: ${{ vars.TF_VERSION }}
-  WORKING_DIR: envs/dev
 
 concurrency:
   group: deploy-${{ github.ref }}
@@ -78,34 +77,6 @@ jobs:
     defaults:
       run:
         working-directory: envs/dev
-    steps:
-      - uses: actions/checkout@v4
-
-      - uses: hashicorp/setup-terraform@v3
-        with:
-          terraform_version: ${{ env.TF_VERSION }}
-          terraform_wrapper: false
-
-      - uses: aws-actions/configure-aws-credentials@v4
-        with:
-          role-to-assume: ${{ secrets.AWS_ROLE_ARN }}
-          aws-region: us-east-1
-
-      - name: init
-        run: |
-          terraform init -input=false \
-          -backend-config="bucket=${{ secrets.TF_STATE_BUCKET }}"
-
-      - name: apply
-        run: terraform apply -auto-approve -input=false -lock-timeout=5m
-
-  apply-prod:
-    if: github.event_name == 'push' && github.ref == 'refs/heads/main'
-    environment: production
-    runs-on: ubuntu-latest
-    defaults:
-      run:
-        working-directory: envs/prod
     steps:
       - uses: actions/checkout@v4
 
