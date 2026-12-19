@@ -14,14 +14,10 @@ jobs:
     steps:
       - uses: actions/checkout@v4
 
-      - uses: terraform-linters/setup-tflint@v4
+      - uses: actions/cache@v4
         with:
-          tflint_version: latest
-
-      - name: tflint
-        run: |
-          tflint --init
-          tflint --recursive --minimum-failure-severity=error
+          path: ~/.tflint.d/plugins
+          key: tflint-${{ hashFiles('.tflint.hcl') }}
 
       - uses: hashicorp/setup-terraform@v3
         with:
@@ -29,3 +25,14 @@ jobs:
 
       - name: terraform fmt
         run: terraform fmt -check -recursive
+
+      - uses: terraform-linters/setup-tflint@v4
+        with:
+          tflint_version: latest
+
+      - name: tflint
+        env:
+          GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+        run: |
+          tflint --init
+          tflint --recursive --minimum-failure-severity=error
