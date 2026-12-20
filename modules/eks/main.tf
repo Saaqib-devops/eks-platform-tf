@@ -46,6 +46,11 @@ resource "aws_eks_cluster" "this" {
     endpoint_public_access  = true
   }
 
+  access_config {
+    authentication_mode                         = "API"
+    bootstrap_cluster_creator_admin_permissions = true
+  }
+
   depends_on = [aws_iam_role_policy_attachment.cluster_policy]
   tags       = local.tags
 }
@@ -124,4 +129,3 @@ resource "aws_iam_openid_connect_provider" "this" {
 
   tags = local.tags
 }
-
