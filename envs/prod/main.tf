@@ -26,7 +26,7 @@ module "eks" {
   source = "../../modules/eks"
 
   cluster_name        = "eks-platform-prod"
-  cluster_version     = "1.26"
+  cluster_version     = "1.36"
   vpc_id              = module.network.vpc_id
   subnet_ids          = module.network.private_subnet_ids
   node_instance_types = ["t3.small"]
